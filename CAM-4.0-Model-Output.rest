@@ -61,11 +61,9 @@ Timestamps and time intervals
 
 This is often a point of confusion when looking at history files. Since the endpoint of one interval is the same as the beginning of the next interval, when looking at a monthly average for January, which has a timestamp of 0Z on Feb 01, at first glance the timestamp would seem to correspond to a February average. Hence it's important for post processing tools to make use of the data in the ``time_bnds`` variable so that the time interval endpoints can be used to compute an interval midpoint which is the more appropriate timestamp to associate with the interval.
 
-------------------------------------------------------
-------------------------------------------------------
+======================================================
 Example 4.1. Timestamps for a year of monthly averages
-------------------------------------------------------
-------------------------------------------------------
+======================================================
 
 Here are the timestamps and corresponding time interval bounds for a one year sequence of monthly averages starting at 0000-01-01 00:00:00.
 
