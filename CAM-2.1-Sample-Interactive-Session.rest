@@ -1,7 +1,8 @@
-The following sections present an interactive C shell session to build and run a default version of CAM. Most often these steps will be encapsulated in shell scripts. An important advantage of using a script is that it acts to document the run you've done. Knowing the source code tree, and the configure and build-namelist commands provides all the information needed to replicate a run.
+The following sections present an interactive C shell session to build and run a default version of CAM. Most often these steps will be encapsulated in shell scripts. An important advantage of using a script is that it acts to document the run you've done. Knowing the source code tree, and the ``configure`` and ``build-namelist`` commands provides all the information needed to replicate a run.
 
-For the interactive session the shell variable camcfg is set to the directory in the source tree that contains the CAM configure and build-namelist utilities ($CAM_ROOT/models/atm/cam/bld).
+For the interactive session the shell variable ``camcfg`` is set to the directory in the source tree that contains the CAM ``configure`` and ``build-namelist`` utilities (``$CAM_ROOT/models/atm/cam/bld``).
 
+```
 Much of the example code in this document is set off in sections like this.
 Many examples refer to files in the distribution source tree using
 filepaths that are relative to distribution root directory, which we
@@ -10,19 +11,25 @@ that CAM_ROOT is a shell variable that contains the filepath.  This could
 just as accurately be referred to as $CCSMROOT since the root directory of
 the CESM distribution is the same as the root of the CAM distribution
 which is contained within it.
+```
+
 2.1.1. Configuring CAM for serial execution
 
-We start by changing into the directory in which the CAM executable will be built, and then setting the environment variables INC_NETCDF and LIB_NETCDF which specify the locations of the NetCDF include files and library. This information is required by configure in order for it to produce the Makefile. The NetCDF library is require by all CAM builds. The directories given are just examples; the locations of the NetCDF include files and library are system dependent. The information provided by these environment variables could alternatively be provided via the commandline arguments -nc_inc and -nc_lib.
+We start by changing into the directory in which the CAM executable will be built, and then setting the environment variables INC_NETCDF and LIB_NETCDF which specify the locations of the NetCDF include files and library. This information is required by ``configure`` in order for it to produce the ``Makefile``. The NetCDF library is require by all CAM builds. The directories given are just examples; the locations of the NetCDF include files and library are system dependent. The information provided by these environment variables could alternatively be provided via the commandline arguments ``-nc_inc`` and ``-nc_lib``.
 
-NOTE:  A common problem is to encounter build failures due to specifying a NetCDF library which was built with a different Fortran compiler than the one used to build CAM. Consult your system's documentation (or some other knowledgeable source) to find the location of the NetCDF library which was built with the Fortran compiler you intend to use.
+**NOTE:**  A common problem is to encounter build failures due to specifying a NetCDF library which was built with a different Fortran compiler than the one used to build CAM. Consult your system's documentation (or some other knowledgeable source) to find the location of the NetCDF library which was built with the Fortran compiler you intend to use.
 
+```
 % cd /work/user/cam_test/bld
 % setenv INC_NETCDF /usr/local/include
 % setenv LIB_NETCDF /usr/local/lib
-Next we issue the configure command (see the example just below). The argument -dyn fv specifies using the FV dynamical core which is the default for CAM5, but we recommend always adding the dynamical core (dycore for short) argument to configure commands for clarity. The argument -hgrid 10x15 specifies the horizontal grid. This is the coarsest grid available for the FV dycore in CAM and is often useful for testing purposes.
+```
 
-We recommend using the -test option the first time CAM is built on any machine. This will check that the environment is properly set up so that the Fortran compiler works and can successfully link to the NetCDF and MPI (if SPMD is enabled) libraries. Furthermore, if the configuration is for serial execution, then the tests will include both build and run phases which may be useful in exposing run time problems that don't show up during the build, for example when shared libraries are linked dynamically. If any tests fail then it is useful to rerun the configure command and add the -v option which will produce verbose output of all aspects of the configuration process including the tests. If the configuration is for an SPMD build, then no attempt to run the tests will be made. Typically MPI runs must be submitted to a batch queue and are not enabled from interactive sessions. Also the method of launching an MPI job is system dependent. But the build and static linking will still be tested.
+Next we issue the ``configure`` command (see the example just below). The argument ``-dyn fv`` specifies using the FV dynamical core which is the default for CAM5, but we recommend always adding the dynamical core (dycore for short) argument to ``configure`` commands for clarity. The argument ``-hgrid 10x15`` specifies the horizontal grid. This is the coarsest grid available for the FV dycore in CAM and is often useful for testing purposes.
 
+We recommend using the ``-test`` option the first time CAM is built on any machine. This will check that the environment is properly set up so that the Fortran compiler works and can successfully link to the NetCDF and MPI (if SPMD is enabled) libraries. Furthermore, if the configuration is for serial execution, then the tests will include both build and run phases which may be useful in exposing run time problems that don't show up during the build, for example when shared libraries are linked dynamically. If any tests fail then it is useful to rerun the ``configure`` command and add the ``-v`` option which will produce verbose output of all aspects of the configuration process including the tests. If the configuration is for an SPMD build, then no attempt to run the tests will be made. Typically MPI runs must be submitted to a batch queue and are not enabled from interactive sessions. Also the method of launching an MPI job is system dependent. But the build and static linking will still be tested.
+
+```
 % $camcfg/configure -dyn fv -hgrid 10x15 -nospmd -nosmp -test 
 Issuing command to the CICE configure utility:
   $CAM_ROOT/models/ice/cice/bld/configure -hgrid 10x15 -cice_mode prescribed \
@@ -38,13 +45,15 @@ Looking for a valid GNU make... using gmake
 Testing for Fortran 90 compatible compiler... using pgf95
 Test linking to NetCDF library... ok
 CAM configure done.
-The first line of output from the configure command is an echo of the system command that CAM's configure issues to invoke the CICE configure utility. CICE's configure is responsible for setting the values of the CPP macros that are needed to build the CICE code.
+```
 
-After the CICE configure is complete the MCT configure script is executed to create the Makefile for building MCT as a separate library. There is a status line output to indicate success of that process.
+The first line of output from the ``configure`` command is an echo of the system command that CAM's ``configure`` issues to invoke the CICE ``configure`` utility. CICE's ``configure`` is responsible for setting the values of the CPP macros that are needed to build the CICE code.
 
-The next four lines of output inform the user of the files being created by configure. All these files except for the cache file are required to be in the CAM build directory, so it is generally easiest to be in that directory when configure is invoked.
+After the CICE ``configure`` is complete the MCT ``configure`` script is executed to create the Makefile for building MCT as a separate library. There is a status line output to indicate success of that process.
 
-The output from the -test option tells us that gmake is a GNU Make on this machine; that the Fortran compiler is pgf95; and that code compiled with the Fortran compiler can be successfully linked to the NetCDF library. The CAM configure script is the place where the default compilers are specified. On Linux systems the default is pgf95. Finally, since this is a serial configuration no test for linking to the MPI library was done.
+The next four lines of output inform the user of the files being created by ``configure``. All these files except for the cache file are required to be in the CAM build directory, so it is generally easiest to be in that directory when ``configure`` is invoked.
+
+The output from the ``-test`` option tells us that ``gmake`` is a GNU Make on this machine; that the Fortran compiler is ``pgf95``; and that code compiled with the Fortran compiler can be successfully linked to the NetCDF library. The CAM ``configure`` script is the place where the default compilers are specified. On Linux systems the default is ``pgf95``. Finally, since this is a serial configuration no test for linking to the MPI library was done.
 
 2.1.2. Specifying the Fortran compiler
 
