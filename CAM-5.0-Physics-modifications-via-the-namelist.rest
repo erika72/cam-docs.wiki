@@ -1,4 +1,4 @@
-This chapter is comprised of sections that explore how to customize various aspects of CAM's run time configuration. General instructions for building namelists using the build-namelist utility were given in Section 2.1.6, “Building the Namelist”, and details of the build-namelist utility are in Appendix B, The build-namelist utility.
+This chapter is comprised of sections that explore how to customize various aspects of CAM's run time configuration. General instructions for building namelists using the build-namelist utility were given in `Section 2.1.6, “Building the Namelist” <https://github.com/erika72/cam/wiki/CAM-URL>`_, and details of the build-namelist utility are in `Appendix B, The build-namelist utility <https://github.com/erika72/cam/wiki/CAM-URL>`_.
 
 5.1. Radiative Constituents
 
@@ -8,7 +8,7 @@ provide an explicit specification of the gas and aerosol constituents that impac
 
 allow this specification to be modified via the namelist.
 
-A detailed description of the radiative constituent module is found in the Reference Manual.
+A detailed description of the radiative constituent module is found in the `Reference Manual <https://github.com/erika72/cam/wiki/CAM-URL>`_.
 
 Putting the entire specification of the radiative constituents into the namelist results in a certain amount of complexity which is hard to avoid. This sections begins with a description of what's in the default specifications for both the cam4 and cam5 physics packages. Following that are some examples of how to modify the default namelist settings.
 
@@ -144,7 +144,7 @@ $camcfg/build-namelist ... \
 
 Example 5.3. Black carbon radiative forcing
 
-To compute the radiative forcing of a single aerosol specie we need a diagnostic calculation in which that specie has been removed from all modes that contain it. This is a bit more complicated that the previous example where we were able to remove entire modes from the value of rad_diag_1. Removing species from modes requires us to create new mode definitions. Using black carbon as a specific example, we see from the default definitions of the trop_mam3 modes (Section 5.1.2, “Default rad_climate for cam5 physics”) that black carbon is only contained in mam3_mode1. The best way to create the definition of a new mode which doesn't contain black carbon is to copy the definition of mam3_mode1, change its name, and remove the black carbon from the definition. Then use this new mode in place of mam3_mode1 in the specifier for rad_diag_1. Below is an outline of our build-namelist command with just the mode_defs and rad_diag_1 variables listed.
+To compute the radiative forcing of a single aerosol specie we need a diagnostic calculation in which that specie has been removed from all modes that contain it. This is a bit more complicated that the previous example where we were able to remove entire modes from the value of rad_diag_1. Removing species from modes requires us to create new mode definitions. Using black carbon as a specific example, we see from the default definitions of the trop_mam3 modes (`Section 5.1.2, “Default rad_climate for cam5 physics” <https://github.com/erika72/cam/wiki/CAM-URL>`_) that black carbon is only contained in mam3_mode1. The best way to create the definition of a new mode which doesn't contain black carbon is to copy the definition of mam3_mode1, change its name, and remove the black carbon from the definition. Then use this new mode in place of mam3_mode1 in the specifier for rad_diag_1. Below is an outline of our build-namelist command with just the mode_defs and rad_diag_1 variables listed.
 
 $camcfg/build-namelist ... \
  -namelist "&cam ... 
