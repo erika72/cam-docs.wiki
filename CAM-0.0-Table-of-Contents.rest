@@ -5,9 +5,9 @@
 - `1.1 Changes from previous release <https://github.com/erika72/cam/wiki/CAM-URL>`_
 - `1.2 Getting Help -- Other User Resources <https://github.com/erika72/cam/wiki/CAM-URL>`_
 
-  - `1.21 The CAM Web Page <https://github.com/erika72/cam/wiki/CAM-URL>`_
-  - `1.22 The CESM Bulletin Board <https://github.com/erika72/cam/wiki/CAM-URL>`_
-  - `1.23 Reporting bugs <https://github.com/erika72/cam/wiki/CAM-URL>`_
+  - `1.2.1 The CAM Web Page <https://github.com/erika72/cam/wiki/CAM-URL>`_
+  - `1.2.2 The CESM Bulletin Board <https://github.com/erika72/cam/wiki/CAM-URL>`_
+  - `1.2.3 Reporting bugs <https://github.com/erika72/cam/wiki/CAM-URL>`_
 
 `2.0 CAM Building and Running CAM <https://github.com/erika72/cam/wiki/CAM-URL>`_
 
