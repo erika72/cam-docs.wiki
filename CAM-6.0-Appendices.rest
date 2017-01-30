@@ -1,10 +1,8 @@
 `CAM 6.1 The configure utility <https://github.com/erika72/cam-docs/wiki/CAM-6.1-The-configure-utility>`_
-
-  - `CAM 6.1.1 How configure is called from the CESM scripts <>`_
+  - `CAM 6.1.1 How configure is called from the CESM scripts <https://github.com/erika72/cam-docs/wiki/CAM-6.1.1-How-configure-is-called-from-the-CESM-scripts>`_
   - `CAM 6.1.2 Arguments to configure <https://github.com/erika72/cam-docs/wiki/CAM-6.1.2-Arguments-to-configure>`_
 
 `CAM 6.2 The build-namelist utility <https://github.com/erika72/cam-docs/wiki/CAM-6.2-The-build-namelist-utility>`_
-
   - `CAM 6.2.1 Options to build namelist <https://github.com/erika72/cam-docs/wiki/CAM-6.2.1-Options-to-build-namelist>`_
   - `CAM 6.2.2 Environment variables used by build namelist <https://github.com/erika72/cam-docs/wiki/CAM-6.2.2-Environment-variables-used-by-build-namelist>`_
   - `CAM 6.2.3 CAM Namelist variables <https://github.com/erika72/cam-docs/wiki/CAM-6.2.3-CAM-Namelist-variables>`_
