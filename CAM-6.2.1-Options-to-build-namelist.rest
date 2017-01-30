@@ -1,9 +1,9 @@
-To get a list of all available options, type build-namelist --help. Available options are also listed just below.
+To get a list of all available options, type ``build-namelist --help``. Available options are also listed just below.
 
-The following options may all be specified with either one or two leading dashes, e.g., -help or --help. The few options that can be expressed as single letter switches may not be clumped, e.g., -h -s -v may NOT be expressed as -hsv. When multiple options are listed separated by a vertical bar either version may be used.
+The following options may all be specified with either one or two leading dashes, e.g., ``-help`` or ``--help``. The few options that can be expressed as single letter switches may not be clumped, e.g., ``-h -s -v`` may NOT be expressed as ``-hsv``. When multiple options are listed separated by a vertical bar either version may be used.
 
--case <name>
-Case identifier up to 80 characters. This value is used to set the case_name variable in the driver namelist. Default: camrun
+``-case <name>``
+Case identifier up to 80 characters. This value is used to set the case_name variable in the driver namelist. Default: ``camrun``
 
 -cice_nl <namelist>
 Specify namelist settings for CICE directly on the commandline by supplying a string containing FORTRAN namelist syntax, e.g., -cice_nl "&ice histfreq=1 /". This namelist will be passed to the invocation of the CICE build-namelist via its -namelist argument.
