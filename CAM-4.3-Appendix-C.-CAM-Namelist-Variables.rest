@@ -1,3 +1,0 @@
-A CAM model run is controlled using the **build-namelist** facility described in `Appendix B <https://github.com/erika72/cam/wiki/CAM-URL>`_. The focus of this appendix is to provide a reference for the variables that may be set through the use of **build-namelist**. A searchable (or browsable) page is also available `here <https://github.com/erika72/cam/wiki/CAM-URL>`_, or by following the "Search Namelist Variables" link under the Documentation section of the `CAM home page <https://github.com/erika72/cam/wiki/CAM-URL>`_.
-
-**Note:** The table version of the variables is not yet ready.
