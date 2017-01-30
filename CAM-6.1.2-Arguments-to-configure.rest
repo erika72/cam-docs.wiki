@@ -107,12 +107,12 @@ A.2.3. CAM parallelization
 A.2.4. CAM parallelization when running standalone with CICE
 
 ``-ntasks <n>``
-  This option must be used to specify SPMD parallelism when the CICE component is present. <n> is the number of MPI tasks. Setting ntasks > 0 implies -spmd. Use -nospmd to turn off linking with an MPI library. To configure for pure MPI specify "-ntasks N -nosmp". ntasks is used by CICE to determine default grid decompositions which must be specified at build time.
+  This option must be used to specify SPMD parallelism when the CICE component is present. ``<n>`` is the number of MPI tasks. Setting ntasks > 0 implies ``-spmd``. Use ``-nospmd`` to turn off linking with an MPI library. To configure for pure MPI specify ``"-ntasks N -nosmp". ntasks`` is used by CICE to determine default grid decompositions which must be specified at build time.
 
 ``-nthreads <n>``
-  This option must be used to specify SMP parallelism when the CICE component is present. <n> is the number of OpenMP threads per process. Setting nthreads > 0 implies -smp. Use -nosmp to turn off compilation of OMP directives. For pure OpenMP set "-nthreads N -nospmd". nthreads is used by CICE to determine default grid decomposition which must be specified at build time.
+  This option must be used to specify SMP parallelism when the CICE component is present. ``<n>`` is the number of OpenMP threads per process. Setting nthreads > 0 implies ``-smp``. Use ``-nosmp`` to turn off compilation of OMP directives. For pure OpenMP set ``"-nthreads N -nospmd". nthreads`` is used by CICE to determine default grid decomposition which must be specified at build time.
 
-**NOTE:**  When CAM is running standalone with CICE the default CICE decomposition is determined from the values of the -ntasks and -nthreads arguments. The user also has the ability to explicitly set the CICE decomposition using the following four arguments. If any of these arguments is set then ALL FOUR must be set.
+**NOTE:**  When CAM is running standalone with CICE the default CICE decomposition is determined from the values of the ``-ntasks`` and ``-nthreads`` arguments. The user also has the ability to explicitly set the CICE decomposition using the following four arguments. If any of these arguments is set then *ALL FOUR* must be set.
 
 ``-cice_bsizex <n>``
   CICE block size in longitude dimension. This size must evenly divide the number of longitude points in the global grid.
@@ -124,12 +124,12 @@ A.2.4. CAM parallelization when running standalone with CICE
   Maximum number of CICE blocks per process.
 
 ``-cice_decomptype <name>``
-  CICE decomposition type [ cartesian | spacecurve | roundrobin ].
+  CICE decomposition type ``[ cartesian | spacecurve | roundrobin ]``.
 
 A.2.5. General options
 
 ``-cache <name>``
-  Name of output cache file. Default: config_cache.xml.
+  Name of output cache file. Default: ``config_cache.xml``.
 
 ``-cachedir <dir>``
   Name of directory where output cache file is written. Default: CAM build directory.
@@ -138,7 +138,7 @@ A.2.5. General options
   Switch to specify that CAM is being built from within the CESM scripts. This produces Filepath and CCSM_cppdefs files that contains only the paths and CPP macros needed to build a library for the CAM component.
 
 ``-defaults <name>``
-  Specify a configuration file which will be used to supply defaults instead of one of the config_files/defaults_*.xml files. This file is used to specify model configuration parameters only. Parameters relating to the build which are system dependent will be ignored.
+  Specify a configuration file which will be used to supply defaults instead of one of the ``config_files/defaults_*.xml`` files. This file is used to specify model configuration parameters only. Parameters relating to the build which are system dependent will be ignored.
 
 ``-help | -h``
   Print usage to STDOUT.
@@ -160,16 +160,16 @@ A.2.6. Surface components
 Options for surface components used in standalone CAM mode:
 
 ``-ice [cice | sice ]``
-  Specify the sea ice component. Default: cice.
+  Specify the sea ice component. Default: ``cice``.
 
 ``-lnd [clm | slnd ]``
-  Specify the land component. Default: clm.
+  Specify the land component. Default: ``clm``.
 
 ``-ocn [docn | socn | dom | aquaplanet ]``
-  Specify ocean component. If set to aquaplanet then the stub ice (sice) and stubb land (slnd) components are implied. Default: docn.
+  Specify ocean component. If set to ``aquaplanet`` then the stub ice (``sice``) and stubb land (``slnd``) components are implied. Default: ``docn``.
 
 ``-rof [rtm | srof ]``
-  Specify the river runoff component. Default: rtm.
+  Specify the river runoff component. Default: ``rtm``.
 
 A.2.7. CAM standalone build
 
@@ -179,7 +179,7 @@ Options for building CAM via standalone scripts:
   Directory where CAM will be built. This is where configure will write the output files it generates (Makefile, Filepath, etc...). Default: ./
 
 ``-cam_exe <name>``
-  Name of the CAM executable. Default: cam.
+  Name of the CAM executable. Default: ``cam``.
 
 ``-cam_exedir <dir>``
   Directory where CAM executable will be created. Default: CAM build directory.
@@ -191,25 +191,25 @@ Options for building CAM via standalone scripts:
   A string of user specified C compiler options appended to the default options set in Makefile.
 
 ``-debug``
-  Switch to turn on building CAM with compiler options for debugging. The specific options are compiler dependent. These flags are set in the Makefile.in template file.
+  Switch to turn on building CAM with compiler options for debugging. The specific options are compiler dependent. These flags are set in the ``Makefile.in`` template file.
 
 ``-esmf_libdir <dir>``
-  Directory containing ESMF library and the esmf.mk file. If this option is specified then the external ESMF library will be used in place of the ESMF-WRF time manager code which is provided in the CESM source distribution.
+  Directory containing ESMF library and the ``esmf.mk`` file. If this option is specified then the external ESMF library will be used in place of the ESMF-WRF time manager code which is provided in the CESM source distribution.
 
 ``-fc <name>``
   User specified Fortran compiler. Default: Depends on the OS and whether MPI is enabled.
 
 ``-fc_type [pgi | lahey | intel | pathscale | gnu | xlf]``
-  Type of the Fortran compiler. This argument is used in conjunction with the -fc argument when the name of the fortran compiler refers to a wrapper script (e.g., mpif90 or ftn). In this case the user needs to specify the type of Fortran compiler that is being invoked by the wrapper script. Default: Depends on the name of the Fortran compiler.
+  Type of the Fortran compiler. This argument is used in conjunction with the ``-fc`` argument when the name of the fortran compiler refers to a wrapper script (e.g., ``mpif90`` or ``ftn``). In this case the user needs to specify the type of Fortran compiler that is being invoked by the wrapper script. Default: Depends on the name of the Fortran compiler.
 
 ``-fflags <string>``
-  A string of user specified Fortran compiler options appended to the default options set in the Makefile. See -fopt to override optimization flags.
+  A string of user specified Fortran compiler options appended to the default options set in the Makefile. See ``-fopt`` to override optimization flags.
 
 ``-fopt <string>``
   A string of user specified Fortran compiler optimization flags. Overrides Makefile defaults.
 
 ``-gmake <name>``
-  Name of the GNU make program on your system. Supply the absolute pathname if the program is not in your path (or fix your path). This is only needed by configure for running tests via the -test option.
+  Name of the GNU make program on your system. Supply the absolute pathname if the program is not in your path (or fix your path). This is only needed by configure for running tests via the ``-test`` option.
 
 ``-lapack_libdir <dir>``
   Directory containing LAPACK library.
@@ -245,7 +245,7 @@ Options for building CAM via standalone scripts:
   Build CAM with the offline radiation driver. This produces an executable that can only be used for offline radiation calculations.
 
 ``-target_os <name>``
-  Override the OS setting for cross platform compilation from the following list [aix|irix|linux| bgl|bgp ]. Default: OS on which configure is executed as defined by the Perl $OSNAME variable.
+  Override the OS setting for cross platform compilation from the following list ``[aix|irix|linux| bgl|bgp ]``. Default: OS on which configure is executed as defined by the Perl $OSNAME variable.
 
 ``-usr_src <dir1>[,<dir2>[,<dir3>[...]]]``
-  Directories containing user source code. Note that these directories will also be searched for modified versions of the files needed by the build-namelist script, e.g., the namelist definition and use case files.
+  Directories containing user source code. Note that these directories will also be searched for modified versions of the files needed by the ``build-namelist`` script, e.g., the namelist definition and use case files.
