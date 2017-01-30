@@ -31,8 +31,10 @@
   - `3.1.1 Fields Output to History Files <https://github.com/erika72/cam/wiki/CAM-URL>`_
 
     - `A. The configure utility <https://github.com/erika72/cam/wiki/CAM-URL>`_
+
       - `How configure is called from the CESM scripts <https://github.com/erika72/cam/wiki/CAM-URL>`_
       - `Options to configure <https://github.com/erika72/cam/wiki/CAM-URL>`_
+
         - `CAM configuration <https://github.com/erika72/cam/wiki/CAM-URL>`_
         - `SCAM configuration <https://github.com/erika72/cam/wiki/CAM-URL>`_
         - `CAM parallelization <https://github.com/erika72/cam/wiki/CAM-URL>`_
@@ -40,9 +42,11 @@
         - `General options <https://github.com/erika72/cam/wiki/CAM-URL>`_
         - `Surface components <https://github.com/erika72/cam/wiki/CAM-URL>`_
         - `CAM standalone build <https://github.com/erika72/cam/wiki/CAM-URL>`_
+
       - `Environment variables recognized by configure <https://github.com/erika72/cam/wiki/CAM-URL>`_
 
     - `B. The build-namelist utility <https://github.com/erika72/cam/wiki/CAM-URL>`_
+
       - `Options to build-namelist <https://github.com/erika72/cam/wiki/CAM-URL>`_
       - `Environment variables used by build-namelist <https://github.com/erika72/cam/wiki/CAM-URL>`_
 
