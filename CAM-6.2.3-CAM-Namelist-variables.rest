@@ -1,1 +1,1 @@
-A searchable (or browsable) page containing all CAM namelist variables is here.
+A searchable (or browsable) page containing all CAM namelist variables is `here <https://github.com/erika72/cam/wiki/CAM-URL>`_.
