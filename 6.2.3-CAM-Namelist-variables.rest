@@ -1,0 +1,1 @@
+A searchable (or browsable) page containing all CAM namelist variables is here.
