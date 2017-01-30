@@ -1,0 +1,81 @@
+
+To get a list of all available options, type build-namelist --help. Available options are also listed just below.
+
+
+The following options may all be specified with either one or two leading dashes, e.g., -help or --help. The few options that can be expressed as single letter switches may not be clumped, e.g., -h -s -v may NOT be expressed as -hsv. When multiple options are listed separated by a vertical bar either version may be used.
+
+-case <name>
+
+Case identifier up to 80 characters. This value is used to set the case_name variable in the driver namelist. Default: camrun
+
+-cice_nl <namelist>
+
+Specify namelist settings for CICE directly on the commandline by supplying a string containing FORTRAN namelist syntax, e.g., -cice_nl "&ice histfreq=1 /". This namelist will be passed to the invocation of the CICE build-namelist via its -namelist argument.
+
+-config <filepath>
+
+Read the specified configuration cache file to determine the configuration of the CAM executable. Default: config_cache.xml.
+
+-config_cice <filepath>
+
+Filepath of the CICE config_cache file. This filepath is passed to the invocation of the CICE build-namelist. Only specify this to override the default filepath which was set when the CICE configure was invoked by the CAM configure.
+
+-csmdata <dir>
+
+Root directory of CESM input data. Can also be set by using the CSMDATA environment variable.
+
+-dir <dir>
+
+Directory where output namelist files for each component will be written, i.e., atm_in, drv_in, ice_in, lnd_in and ocn_in. Default: current working directory.
+
+-help | -h
+
+Print usage to STDOUT.
+
+-ignore_ic_date
+
+Ignore the date attribute of the initial condition files when determining the default.
+
+-ignore_ic_year
+
+Ignore just the year part of the date attribute of the initial condition files when determining the default.
+
+-infile <filepath>
+
+Specify a file containing namelists to read values from.
+
+-inputdata <filepath>
+
+Writes out a list of pathnames for required input datasets to the specified file.
+
+-namelist <namelist>
+
+Specify namelist settings directly on the commandline by supplying a string containing FORTRAN namelist syntax, e.g., -namelist "&atm stop_option='ndays' stop_n=10 /"
+
+-ntasks <n>
+
+Specify the number of MPI tasks to be used by the run. This is only used to set a default decomposition for the FV dycore, i.e., the npr_yz variable.
+
+-runtype [startup|continue|branch]
+
+Type of simulation. Default: startup.
+
+-silent | -s
+
+Turns on silent mode - only fatal messages issued.
+
+-test
+
+Enable checking that input datasets exist on local filesystem. This is also a convenient way to generate a list of the required input datasets for a model run.
+
+-use_case <name>
+
+Specify a use case.
+
+-verbose | -v
+
+Turn on verbose echoing of informational messages.
+
+-version
+
+Echo the source code repository tag name used to check out this CAM distribution.
