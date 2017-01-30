@@ -1,5 +1,0 @@
-4.1 The configure utility
-
-4.2 The build-namelist utility
-
-4.3 CAM Namelist Variables
