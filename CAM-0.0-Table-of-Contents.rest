@@ -23,8 +23,6 @@
   - `2.1.8 Running CAM <https://github.com/erika72/cam/wiki/CAM-URL>`_
 
 - `2.2 Sample Run Scripts <https://github.com/erika72/cam/wiki/CAM-URL>`_
-- `2.3 Examples <https://github.com/erika72/cam/wiki/CAM-URL>`_
-- `2.4 Running CAM via the CESM scripts <https://github.com/erika72/cam/wiki/CAM-URL>`_
 
 `3.0 CAM Model Output <https://github.com/erika72/cam/wiki/CAM-URL>`_
 
