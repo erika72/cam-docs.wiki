@@ -182,27 +182,31 @@ Finally, to configure CAM for hybrid mode, simply specify both the ``-ntasks`` a
 
 2.1.5. Building CAM
 
-Once configure is successful, build CAM by issuing the make command:
+Once ``configure`` is successful, build CAM by issuing the make command:
 
+```
 % gmake -j2  >&! make.out
-The argument -j2 is given to allow a parallel build using 2 processes. The optimal number of processes to use depends on the compute resource available. There is a lot of available parallelism in the build procedure, so using 16 or even 32 processes may speed things up considerably. Note however that the build happens in shared (not distributed) memory. So specifying more processes than there are processors in a shared memory node is generally not helpful (although the presence of hyperthreading or SMT on a node may provide an advantage to specifying twice the number of processors).
+```
 
-It is useful to redirect the output from make to a file for later reference. This file contains the exact commands that were issued to compile each file and the final command which links everything into an executable file. Relevant information from this file should be included when posting a bug report concerning a build failure.
+The argument ``-j2`` is given to allow a parallel build using 2 processes. The optimal number of processes to use depends on the compute resource available. There is a lot of available parallelism in the build procedure, so using 16 or even 32 processes may speed things up considerably. Note however that the build happens in shared (not distributed) memory. So specifying more processes than there are processors in a shared memory node is generally not helpful (although the presence of hyperthreading or SMT on a node may provide an advantage to specifying twice the number of processors).
+
+It is useful to redirect the output from ``make`` to a file for later reference. This file contains the exact commands that were issued to compile each file and the final command which links everything into an executable file. Relevant information from this file should be included when posting a bug report concerning a build failure.
 
 2.1.6. Building the Namelist
 
-The first step in the run procedure is to generate the namelist files. The safest way to generate consistent namelist settings is via the build-namelist utility. Even in the case where only a slight modification to the namelist is desired, the best practice is to provide the modified value as an argument to build-namelist and allow it to actually generate the namelist files.
+The first step in the run procedure is to generate the namelist files. The safest way to generate consistent namelist settings is via the ``build-namelist`` utility. Even in the case where only a slight modification to the namelist is desired, the best practice is to provide the modified value as an argument to ``build-namelist`` and allow it to actually generate the namelist files.
 
-NOTE:  The default configuration of CAM using the cam5 physics package requires that about 60 datasets and dozens of parameter values be specified in order to run correctly. Trying to manage namelists of that complexity by hand editing files is extremely error prone and is strongly discouraged. User modifications to the default namelist settings can be made in a number of ways while still letting build-namelist actually generate the final namelist. In particular, the -namelist, -infile, and -use_case arguments to build-namelist are all mechanisms by which the user can override default values or specify additional namelist variables and still allow build-namelist to do the error and consistency checking which makes the namelist creation process more robust.
+**NOTE:**  The default configuration of CAM using the ``cam5`` physics package requires that about 60 datasets and dozens of parameter values be specified in order to run correctly. Trying to manage namelists of that complexity by hand editing files is extremely error prone and is strongly discouraged. User modifications to the default namelist settings can be made in a number of ways while still letting ``build-namelist`` actually generate the final namelist. In particular, the ``-namelist``, ``-infile``, and ``-use_case`` arguments to ``build-namelist`` are all mechanisms by which the user can override default values or specify additional namelist variables and still allow ``build-namelist`` to do the error and consistency checking which makes the namelist creation process more robust.
 
-The following interactive C shell session builds a default namelist for CAM. We assume that a successful execution of configure was performed in the build directory as discussed in the previous sections. This is an essential prerequisite because the config_cache.xml file produced by configure is a required input file to build-namelist. One of the responsibilities of build-namelist is to set appropriate default values for many namelist variables, and it can only do this if it knows how the CAM executable was configured. That information is present in the cache file. As in the previous section the shell variable camcfg is set to the CAM configuration directory ($CAM_ROOT/models/atm/cam/bld).
+The following interactive C shell session builds a default namelist for CAM. We assume that a successful execution of ``configure`` was performed in the build directory as discussed in the previous sections. This is an essential prerequisite because the ``config_cache.xml`` file produced by configure is a required input file to ``build-namelist``. One of the responsibilities of ``build-namelist`` is to set appropriate default values for many namelist variables, and it can only do this if it knows how the CAM executable was configured. That information is present in the cache file. As in the previous section the shell variable ``camcfg`` is set to the CAM configuration directory (``$CAM_ROOT/models/atm/cam/bld``).
 
-We begin by changing into the directory where CAM will be run. It is usually convenient to have the run directory be separate from the build directory. Possibly a number of different runs will be done that each need to have a separate run directory for the output files, but will all use the same executable file from a common build directory. It is, of course, possible to execute build-namelist in the build directory since that's where the cache file is and so you don't need to specify to build-namelist where to find that file (it looks in the current working directory by default). But then, assuming you plan to run CAM in a different directory, all the files produced by build-namelist need to be copied to the run directly. If you're running configure and build-namelist from a script, then you need to know how to specify the filenames for the files that need to be copied. For this reason it's more robust to change to the run directory and execute build-namelist there. That way if there's a change to the files that are produced, your script doesn't break due to the files not all getting copied to the run directory.
+We begin by changing into the directory where CAM will be run. It is usually convenient to have the run directory be separate from the build directory. Possibly a number of different runs will be done that each need to have a separate run directory for the output files, but will all use the same executable file from a common build directory. It is, of course, possible to execute ``build-namelist`` in the build directory since that's where the cache file is and so you don't need to specify to ``build-namelist`` where to find that file (it looks in the current working directory by default). But then, assuming you plan to run CAM in a different directory, all the files produced by ``build-namelist`` need to be copied to the run directly. If you're running ``configure`` and ``build-namelist`` from a script, then you need to know how to specify the filenames for the files that need to be copied. For this reason it's more robust to change to the run directory and execute ``build-namelist`` there. That way if there's a change to the files that are produced, your script doesn't break due to the files not all getting copied to the run directory.
 
-Next we set the CSMDATA environment variable to point to the root directory of the tree containing the input data files. Note that this is a required input for build-namelist (this information may alternatively be provided using the -csmdata argument). If not provided then build-namelist will fail with an informative message. The information is required because many of the namelist variables have values that are absolute filepaths. These filepaths are resolved by build-namelist by prepending the CSMDATA root to the relative filepaths that are stored in the default values database.
+Next we set the ``CSMDATA`` environment variable to point to the root directory of the tree containing the input data files. Note that this is a required input for ``build-namelist`` (this information may alternatively be provided using the ``-csmdata`` argument). If not provided then ``build-namelist`` will fail with an informative message. The information is required because many of the namelist variables have values that are absolute filepaths. These filepaths are resolved by ``build-namelist`` by prepending the ``CSMDATA`` root to the relative filepaths that are stored in the default values database.
 
-The build-namelist commandline contains the -config argument which is used to point to the cache file which was produced in the build directory. It also contains the -test argument, explained further below.
+The ``build-namelist`` commandline contains the ``-config`` argument which is used to point to the cache file which was produced in the build directory. It also contains the ``-test`` argument, explained further below.
 
+```
 % cd /work/user/cam_test
 % setenv CSMDATA /fs/cgd/csm/inputdata
 % $camcfg/build-namelist -test -config /work/user/cam_test/bld/config_cache.xml
@@ -274,35 +278,38 @@ OK -- found mode_defs for so4_a3 = /fs/cgd/csm/inputdata/atm/cam/physprops/sulfa
 OK -- found rad_climate for mam3_mode1 = /fs/cgd/csm/inputdata/atm/cam/physprops/mam3_mode1_rrtmg_c110318.nc
 OK -- found rad_climate for mam3_mode2 = /fs/cgd/csm/inputdata/atm/cam/physprops/mam3_mode2_rrtmg_c110318.nc
 OK -- found rad_climate for mam3_mode3 = /fs/cgd/csm/inputdata/atm/cam/physprops/mam3_mode3_rrtmg_c110318.nc
-The first nine lines of output from build-namelist inform the user about the files that have been created. There are namelist files for the ice component (ice_in), the river runoff component (rof_in), the land component (lnd_in), the data ocean component (docn_in, docn_ocn_in), the atmosphere component (atm_in), the driver (drv_in), and a file that is read by both the atmosphere and land components (drv_flds_in). There is also a "stream file" (docn.stream.txt) which is read by the data ocean component. Note that these filenames are hardcoded in the components and cannot be changed without source code modifications.
+```
 
-The next section of output is the result of using the -test argument to build-namelist. As with configure we recommend using this argument whenever a model configuration is being run for the first time. It checks that each of the files that are present in the generated namelists can be found in the input data tree whose root is given by the CSMDATA environment variable. If a file is not found then the user will need to take steps to make that file accessible to the executing model before a successful run will be possible. The following is a list of possible actions:
+The first nine lines of output from ``build-namelist`` inform the user about the files that have been created. There are namelist files for the ice component (``ice_in``), the river runoff component (``rof_in``), the land component (``lnd_in``), the data ocean component (``docn_in``, ``docn_ocn_in``), the atmosphere component (``atm_in``), the driver (``drv_in``), and a file that is read by both the atmosphere and land components (``drv_flds_in``). There is also a "stream file" (``docn.stream.txt``) which is read by the data ocean component. Note that these filenames are hardcoded in the components and cannot be changed without source code modifications.
 
-Acquire the missing file. If this is a default file supplied by the CESM project then you will be able to download the file from the project's svn data repository (see Section 2.1.7, “Acquiring Input Datasets”).
+The next section of output is the result of using the ``-test`` argument to ``build-namelist``. As with ``configure`` we recommend using this argument whenever a model configuration is being run for the first time. It checks that each of the files that are present in the generated namelists can be found in the input data tree whose root is given by the ``CSMDATA`` environment variable. If a file is not found then the user will need to take steps to make that file accessible to the executing model before a successful run will be possible. The following is a list of possible actions:
 
-If you have write permissions in the directory under $CSMDATA then add the missing file to the appropriate location there.
-
-If you don't have write permissions under $CSMDATA then put the file in a place where you can (for example, your run directory) and rerun build-namelist with an explicit setting for the file using your specific filepath.
+- Acquire the missing file. If this is a default file supplied by the CESM project then you will be able to download the file from the project's svn data repository (see `Section 2.1.7, “Acquiring Input Datasets” <https://github.com/erika72/cam/wiki/CAM-URL>`_).
+- If you have write permissions in the directory under ``$CSMDATA`` then add the missing file to the appropriate location there.
+- If you don't have write permissions under ``$CSMDATA`` then put the file in a place where you can (for example, your run directory) and rerun ``build-namelist`` with an explicit setting for the file using your specific filepath.
 
 Example 2.1. Use build-namelist to specify a dataset in a non-default location.
 
-Suppose that the -test option informed you that the ncdata file cami_0000-01-01_10x15_L30_c081013.nc was not found. You acquire the file from the data repository, but don't have permissions to write in the $CSMDATA tree. So you put the file in your run directory and issue a build-namelist command that looks like this:
+Suppose that the ``-test`` option informed you that the ncdata file cami_0000-01-01_10x15_L30_c081013.nc was not found. You acquire the file from the data repository, but don't have permissions to write in the ``$CSMDATA`` tree. So you put the file in your run directory and issue a ``build-namelist`` command that looks like this:
 
+```
 % $camcfg/build-namelist -config /work/user/cam_test/bld/config_cache.xml \
   -namelist "&atm ncdata='/work/user/cam_test/cami_0000-01-01_10x15_L30_c081013.nc' /"
-Now the namelist in atm_in will contain an initial file (specified by namelist variable ncdata) which will be found by the executing CAM model.
+```
 
+Now the namelist in ``atm_in`` will contain an initial file (specified by namelist variable ``ncdata``) which will be found by the executing CAM model.
 
 2.1.7. Acquiring Input Datasets
 
 If you are doing a standard production run that is supported in the CESM scripts, then using those scripts will automatically invoke a utility to acquire needed input datasets. The information in this section is to aid developers using CAM standalone scripts.
 
-The input datasets required to run CAM are available from a Subversion repository located here: https://svn-ccsm-inputdata.cgd.ucar.edu/trunk/inputdata/. The user name and password for the input data repository will be the same as for the code repository (which are provided to users when they register to acquire access to the CESM source code repository).
+The input datasets required to run CAM are available from a Subversion repository located here: `https://svn-ccsm-inputdata.cgd.ucar.edu/trunk/inputdata/ <https://svn-ccsm-inputdata.cgd.ucar.edu/trunk/inputdata/>`_. The user name and password for the input data repository will be the same as for the code repository (which are provided to users when they register to acquire access to the CESM source code repository).
 
 Example 2.2. Acquire missing dataset
 
-If you have a list of files that you need to acquire before running CAM, then you can either just issue commands interactively, or if your list is rather long then you may want to put the commands into a shell script. For example, suppose after running build-namelist with the -test option you find that you need to acquire the file /fs/cgd/csm/inputdata/atm/cam/inic/fv/cami_0000-01-01_10x15_L26_c030918.nc. And let's assume that /fs/cgd/csm/inputdata/ is the root directory of the inputdata tree, and that you have permissions to write there. If the subdirectory atm/cam/inic/fv/ doesn't already exist, then create it. Finally, issue the following commands at an interactive C shell prompt:
+If you have a list of files that you need to acquire before running CAM, then you can either just issue commands interactively, or if your list is rather long then you may want to put the commands into a shell script. For example, suppose after running ``build-namelist`` with the ``-test`` option you find that you need to acquire the file */fs/cgd/csm/inputdata/atm/cam/inic/fv/cami_0000-01-01_10x15_L26_c030918.nc*. And let's assume that */fs/cgd/csm/inputdata/* is the root directory of the inputdata tree, and that you have permissions to write there. If the subdirectory *atm/cam/inic/fv/* doesn't already exist, then create it. Finally, issue the following commands at an interactive C shell prompt:
 
+```
 % set svnrepo='https://svn-ccsm-inputdata.cgd.ucar.edu/trunk/inputdata'
 % cd /fs/cgd/csm/inputdata/atm/cam/inic/fv
 % svn export $svnrepo/atm/cam/inic/fv/cami_0000-01-01_10x15_L26_c030918.nc
@@ -319,12 +326,16 @@ Certificate information:
 (R)eject, accept (t)emporarily or accept (p)ermanently? p
 A    cami_0000-01-01_10x15_L26_c030918.nc
 Export complete.
-The messages about validating the server certificate will only occur for the first file that you export if you answer "p" to the question as in the example above.
+```
 
+The messages about validating the server certificate will only occur for the first file that you export if you answer "p" to the question as in the example above.
 
 2.1.8. Running CAM
 
-Once the namelist files have successfully been produced, and the necessary input datasets are available, the model is ready to run. Usually CAM will be run with SPMD parallelization enabled, and this requires setting up MPI resources and possibly dealing with batch queues. These issues will be addressed briefly in Section 2.2, “Sample Run Scripts”. But for a simple test in serial mode executed from an interactive shell, we only need to issue the following command:
+Once the namelist files have successfully been produced, and the necessary input datasets are available, the model is ready to run. Usually CAM will be run with SPMD parallelization enabled, and this requires setting up MPI resources and possibly dealing with batch queues. These issues will be addressed briefly in `Section 2.2, “Sample Run Scripts” <https://github.com/erika72/cam/wiki/CAM-URL>`_. But for a simple test in serial mode executed from an interactive shell, we only need to issue the following command:
 
+```
 % /work/user/cam_test/bld/cam >&! cam.log
-The commandline above redirects STDOUT and STDERR to the file cam.log. The CAM logfile contains a substantial amount of information from all components that can be used to verify that the model is running as expected. Things like namelist variable settings, input datasets used, and output datasets created are all echoed to the log file. This is the first place to look for problems when a model run is unsuccessful. It is also very useful to include relevant information from the logfile when submitting bug reports.
+```
+
+The commandline above redirects STDOUT and STDERR to the file ``cam.log``. The CAM logfile contains a substantial amount of information from all components that can be used to verify that the model is running as expected. Things like namelist variable settings, input datasets used, and output datasets created are all echoed to the log file. This is the first place to look for problems when a model run is unsuccessful. It is also very useful to include relevant information from the logfile when submitting bug reports.
