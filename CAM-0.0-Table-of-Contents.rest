@@ -24,32 +24,48 @@
 
 - `2.2 Sample Run Scripts <https://github.com/erika72/cam/wiki/CAM-URL>`_
 
-`3.0 CAM Model Output <https://github.com/erika72/cam/wiki/CAM-URL>`_
+`3.0 Input datasets <https://github.com/erika72/cam/wiki/CAM-URL>`_
 
-- `3.1 Model History Files <https://github.com/erika72/cam/wiki/CAM-URL>`_
+- `3.1 SST and Sea Ice Boundary Files <https://github.com/erika72/cam/wiki/CAM-URL>`_
 
-  - `3.1.1 Fields Output to History Files <https://github.com/erika72/cam/wiki/CAM-URL>`_
+`4.0 Model Output <https://github.com/erika72/cam/wiki/CAM-URL>`_
 
-`4.0 CAM Appendices <https://github.com/erika72/cam/wiki/CAM-URL>`_
+- `4.1 Model History Files <https://github.com/erika72/cam/wiki/CAM-URL>`_
 
-- `4.1 The configure utility <https://github.com/erika72/cam/wiki/CAM-URL>`_
+  - `4.1.1 General Features of History Files <https://github.com/erika72/cam/wiki/CAM-URL>`_
+  - `4.1.2 Default History Fields and Master Field Lists <https://github.com/erika72/cam/wiki/CAM-URL>`_
 
-  - `4.1.1 How configure is called from the CESM scripts <https://github.com/erika72/cam/wiki/CAM-URL>`_
-  - `4.1.2 Options to configure <https://github.com/erika72/cam/wiki/CAM-URL>`_
+`5.0 Physics modifications via the namelist <https://github.com/erika72/cam/wiki/CAM-URL>`_
+
+- `5.1 Radiative Constituents <https://github.com/erika72/cam/wiki/CAM-URL>`_
+
+  - `5.1.1 Default rad_climate for cam4 physics <https://github.com/erika72/cam/wiki/CAM-URL>`_
+  - `5.1.2 Default rad_climate for cam5 physics <https://github.com/erika72/cam/wiki/CAM-URL>`_
+  - `5.1.3 Diagnostic radiative forcing <https://github.com/erika72/cam/wiki/CAM-URL>`_
+
+`6.0 CAM Appendices <https://github.com/erika72/cam/wiki/CAM-URL>`_
+
+- `6.1 The configure utility <https://github.com/erika72/cam/wiki/CAM-URL>`_
+
+  - `6.1.1 How configure is called from the CESM scripts <https://github.com/erika72/cam/wiki/CAM-URL>`_
+  - `6.1.2 Arguments to configure <https://github.com/erika72/cam/wiki/CAM-URL>`_
 
     - `CAM configuration <https://github.com/erika72/cam/wiki/CAM-URL>`_
     - `SCAM configuration <https://github.com/erika72/cam/wiki/CAM-URL>`_
     - `CAM parallelization <https://github.com/erika72/cam/wiki/CAM-URL>`_
-    - `CICE decomposition <https://github.com/erika72/cam/wiki/CAM-URL>`_
+    - `CAM parallelization when running standalone with CICE <https://github.com/erika72/cam/wiki/CAM-URL>`_
     - `General options <https://github.com/erika72/cam/wiki/CAM-URL>`_
     - `Surface components <https://github.com/erika72/cam/wiki/CAM-URL>`_
     - `CAM standalone build <https://github.com/erika72/cam/wiki/CAM-URL>`_
 
-  - `4.1.3 Environment variables recognized by configure <https://github.com/erika72/cam/wiki/CAM-URL>`_
+  - `6.1.3 Environment variables recognized by configure <https://github.com/erika72/cam/wiki/CAM-URL>`_
 
-- `4.2 The build-namelist utility <https://github.com/erika72/cam/wiki/CAM-URL>`_
+- `6.2 The build-namelist utility <https://github.com/erika72/cam/wiki/CAM-URL>`_
 
-  - `4.2.1 Options to build-namelist <https://github.com/erika72/cam/wiki/CAM-URL>`_
-  - `4.2.2 Environment variables used by build-namelist <https://github.com/erika72/cam/wiki/CAM-URL>`_
+  - `6.2.1 Options to build-namelist <https://github.com/erika72/cam/wiki/CAM-URL>`_
+  - `6.2.2 Environment variables used by build-namelist <https://github.com/erika72/cam/wiki/CAM-URL>`_
+  - `6.2.3 CAM Namelist Variables <https://github.com/erika72/cam/wiki/CAM-URL>`_
 
-- `4.3 CAM Namelist Variables <https://github.com/erika72/cam/wiki/CAM-URL>`_
+- `7.0 References <https://github.com/erika72/cam/wiki/CAM-URL>`_
+
+- `8.0 List of Examples <https://github.com/erika72/cam/wiki/CAM-URL>`_
