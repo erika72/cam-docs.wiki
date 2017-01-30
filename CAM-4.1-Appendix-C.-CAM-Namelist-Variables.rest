@@ -1,0 +1,3 @@
+A CAM model run is controlled using the *build-namelist* facility described in ` Appendix B <>`_. The focus of this appendix is to provide a reference for the variables that may be set through the use of build-namelist. A searchable (or browsable) page is also available here, or by following the "Search Namelist Variables" link under the Documentation section of the CAM home page.
+
+Note: The table version of the variables is not yet ready.
