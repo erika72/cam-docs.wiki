@@ -1,12 +1,16 @@
 CAM produces a series of NetCDF format history files containing atmospheric gridpoint data generated during the course of a run. It also produces a series of NetCDF format restart files necessary to continue a run once it has terminated successfully and a series of initial conditions files that may be used to initialize new simulations. The contents of these datasets are described below.
 
+------------------------
 4.1. Model History Files
+------------------------
 
 History files contain model data values written at specified frequencies during a run. Options are also available to record averaged, instantaneous, maximum, or minimum values on a field-by-field basis. If the user wishes to see a field written at more than one time frequency (e.g. daily, hourly), additional history files must be declared. This functionality is available via setting namelist variables.
 
 History files may be visualized using various commercial or freely available tools. Examples include the the NCAR Graphics package (via NCL), CDAT, FERRET, ncview, MATLAB, and IDL. For a list of software tools for interacting with NetCDF files, view the UNIDATA maintained link `Software for Manipulating or Displaying NetCDF Data <http://www.unidata.ucar.edu/software/netcdf/software.html>`_.
 
+----------------------------------------
 4.1.1. General Features of History Files
+----------------------------------------
 
 CAM writes a sequence of time samples to each of its specified history files. There can currently be from one to six history file streams, and each stream has its own set of the following attributes:
 
@@ -49,13 +53,19 @@ The ``cell_methods`` attribute for the temperature variable indicates that it is
 
 The variables ``date`` and ``datesec`` are for convenience only; they don't play any role in terms of CF compliance. The ``date`` variable is an integer which is encoded to contain the digits YYYYMMDD where YYYY, MM, and DD are the year, month, and day of month respectively. ``datesec`` is the integer number of seconds past 0Z in the current day. The variables ``date`` and ``datesec`` are redundant in the sense that they can be recovered from the time variable via a date calculation using the specified calendar.
 
+-----------------------------
 Timestamps and time intervals
+-----------------------------
 
 *The timestamp associated with each time sample in a history file is the model time at the end of the timestep during which the model writes data to the disk.* In the case of instantaneous data the meaning is clear. However when the data is representative of a time interval, the timestamp corresponds to *the end of the interval*.
 
 This is often a point of confusion when looking at history files. Since the endpoint of one interval is the same as the beginning of the next interval, when looking at a monthly average for January, which has a timestamp of 0Z on Feb 01, at first glance the timestamp would seem to correspond to a February average. Hence it's important for post processing tools to make use of the data in the ``time_bnds`` variable so that the time interval endpoints can be used to compute an interval midpoint which is the more appropriate timestamp to associate with the interval.
 
+------------------------------------------------------
+------------------------------------------------------
 Example 4.1. Timestamps for a year of monthly averages
+------------------------------------------------------
+------------------------------------------------------
 
 Here are the timestamps and corresponding time interval bounds for a one year sequence of monthly averages starting at 0000-01-01 00:00:00.
 
