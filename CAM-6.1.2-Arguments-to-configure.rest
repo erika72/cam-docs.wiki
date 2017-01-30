@@ -6,7 +6,9 @@ The configure script allows the user to specify compile time options such as mod
 
 The options may all be specified with either one or two leading dashes, e.g., ``-help`` or ``--help``. The few options that can be expressed as single letter switches may not be clumped, e.g., ``-h -s -v`` may NOT be expressed as ``-hsv``. When multiple options are listed separated by a vertical bar either version may be used.
 
-A.2.1. CAM configuration
+------------------------
+CAM configuration
+------------------------
 
 *These options will have an effect whether running CAM as part of CESM or running in a CAM standalone mode:*
 
@@ -88,7 +90,9 @@ A.2.1. CAM configuration
 ``-waccmx``
   Build CAM/WACCM with WACCM upper Thermosphere/Ionosphere extended package.
 
-A.2.2. SCAM configuration
+-------------------------
+SCAM configuration
+-------------------------
 
 ``-camiop``
   Configure CAM to generate an IOP file that can be used to drive SCAM. This switch only works with the Eulerian dycore.
@@ -96,7 +100,9 @@ A.2.2. SCAM configuration
 ``-scam``
   Compiles model in single column mode. Only works with Eulerian dycore.
 
-A.2.3. CAM parallelization
+-------------------
+CAM parallelization
+-------------------
 
 ``-[no]smp``
   Switch on [off] SMP parallelism (OpenMP). This option can be used when building a model that doesn't contain CICE. It allows building an executable whose thread count can be set at run time.
@@ -104,7 +110,9 @@ A.2.3. CAM parallelization
 ``-[no]spmd``
   Switch on [off] SPMD parallelism (MPI). This option can be used when building a model that doesn't contain CICE. It allows building an executable whose task count can be set at run time.
 
-A.2.4. CAM parallelization when running standalone with CICE
+-----------------------------------------------------
+CAM parallelization when running standalone with CICE
+-----------------------------------------------------
 
 ``-ntasks <n>``
   This option must be used to specify SPMD parallelism when the CICE component is present. ``<n>`` is the number of MPI tasks. Setting ntasks > 0 implies ``-spmd``. Use ``-nospmd`` to turn off linking with an MPI library. To configure for pure MPI specify ``"-ntasks N -nosmp". ntasks`` is used by CICE to determine default grid decompositions which must be specified at build time.
@@ -126,7 +134,9 @@ A.2.4. CAM parallelization when running standalone with CICE
 ``-cice_decomptype <name>``
   CICE decomposition type ``[ cartesian | spacecurve | roundrobin ]``.
 
-A.2.5. General options
+---------------
+General options
+---------------
 
 ``-cache <name>``
   Name of output cache file. Default: ``config_cache.xml``.
@@ -155,7 +165,9 @@ A.2.5. General options
 ``-version``
   Echo the repository tag name used to check out this CAM source tree.
 
-A.2.6. Surface components
+------------------
+Surface components
+------------------
 
 Options for surface components used in standalone CAM mode:
 
@@ -171,7 +183,9 @@ Options for surface components used in standalone CAM mode:
 ``-rof [rtm | srof ]``
   Specify the river runoff component. Default: ``rtm``.
 
-A.2.7. CAM standalone build
+--------------------
+CAM standalone build
+--------------------
 
 Options for building CAM via standalone scripts:
 
