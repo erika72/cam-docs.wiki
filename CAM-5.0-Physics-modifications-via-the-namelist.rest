@@ -161,9 +161,9 @@ There are several namelist variables available for direct radiative forcing calc
 
 Namelist variables are available for ten radiative forcing calculations; ``rad_diag_1, ..., rad_diag_10``. The values of these variables use the exact same format as the ``rad_climate`` variable. When a diagnostic calculation is requested, for example by setting the variable ``rad_diag_1``, then the default history output variables for the radiative heating rates and fluxes will be output for the diagnostic calculation as well. The names of the variables for the diagnostic calculation will be distinguished from those that affect the climate simulation by appending the strings ``'_d1', ..., '_d10'`` for diagnostic calculations specified by ``rad_diag_1`` through ``rad_diag_10`` respectively.
 
---------------------------------------
+======================================
 Example 5.2. Aerosol radiative forcing
---------------------------------------
+======================================
 
 To compute the total aerosol radiative forcing we need a diagnostic calculation in which all the aerosols have been removed. To do this we start from the default setting for the ``rad_climate`` variable, use that as the initial setting for ``rad_diag_1``, and then edit that initial setting to remove the aerosols. In the ``cam5`` physics this involves removing the specification of the three modes, so we end up with a setting in our ``build-namelist`` command that looks like this
 
@@ -175,9 +175,9 @@ $camcfg/build-namelist ... \
  'N:N2O:N2O', 'N:CH4:CH4', 'N:CFC11:CFC11', 'N:CFC12:CFC12' /"
 ```
 
--------------------------------------------
+===========================================
 Example 5.3. Black carbon radiative forcing
--------------------------------------------
+===========================================
 
 To compute the radiative forcing of a single aerosol specie we need a diagnostic calculation in which that specie has been removed from all modes that contain it. This is a bit more complicated that the previous example where we were able to remove entire modes from the value of ``rad_diag_1``. Removing species from modes requires us to create new mode definitions. Using black carbon as a specific example, we see from the default definitions of the ``trop_mam3`` modes (`Section 5.1.2, “Default rad_climate for cam5 physics” <https://github.com/erika72/cam/wiki/CAM-URL>`_) that black carbon is only contained in ``mam3_mode1``. The best way to create the definition of a new mode which doesn't contain black carbon is to copy the definition of ``mam3_mode1``, change its name, and remove the black carbon from the definition. Then use this new mode in place of ``mam3_mode1`` in the specifier for ``rad_diag_1``. Below is an outline of our ``build-namelist`` command with just the ``mode_defs`` and ``rad_diag_1`` variables listed.
 
