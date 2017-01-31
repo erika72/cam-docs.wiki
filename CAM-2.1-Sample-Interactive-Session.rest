@@ -13,7 +13,9 @@ the CESM distribution is the same as the root of the CAM distribution
 which is contained within it.
 ```
 
+-------------------------------------------
 2.1.1. Configuring CAM for serial execution
+-------------------------------------------
 
 We start by changing into the directory in which the CAM executable will be built, and then setting the environment variables INC_NETCDF and LIB_NETCDF which specify the locations of the NetCDF include files and library. This information is required by ``configure`` in order for it to produce the ``Makefile``. The NetCDF library is require by all CAM builds. The directories given are just examples; the locations of the NetCDF include files and library are system dependent. The information provided by these environment variables could alternatively be provided via the commandline arguments ``-nc_inc`` and ``-nc_lib``.
 
@@ -55,7 +57,9 @@ The next four lines of output inform the user of the files being created by ``co
 
 The output from the ``-test`` option tells us that ``gmake`` is a GNU Make on this machine; that the Fortran compiler is ``pgf95``; and that code compiled with the Fortran compiler can be successfully linked to the NetCDF library. The CAM ``configure`` script is the place where the default compilers are specified. On Linux systems the default is ``pgf95``. Finally, since this is a serial configuration no test for linking to the MPI library was done.
 
+--------------------------------------
 2.1.2. Specifying the Fortran compiler
+--------------------------------------
 
 In the previous section the ``configure`` command was issued without specifying which Fortran compiler to use. For that to work we were depending on the CAM ``configure`` script to select a default compiler. One of the differences between the CAM standalone build and a build using the CESM scripts is that CAM's ``configure`` provides defaults based on the operating system name (as determined by the Perl internal variable ``$OSNAME``), while the CESM scripts require the user to specify a specific machine (and compiler if the machine supports more than one) as an argument to the ``create_newcase`` command.
 
@@ -112,13 +116,17 @@ This means that the PATH environment variable has not been correctly set. The fi
 
 **NOTE:**  We have made progress porting CAM to the ``gfortran`` compiler, but it is still not regularly tested or used for production work.
 
+-------------------------------------
 2.1.3. Dealing with compiler wrappers
+-------------------------------------
 
 Another instance where the user needs to supply information about the Fortran compiler type to configure is when the compiler is being invoked by a wrapper script. A common example of this is using the ``mpif90`` command to invoke the Fortran compiler that was used to build the MPI libraries. This facilitates correct compilation and linking with the MPI libraries without the user needing to add the required include and library directories, or library names. The same benefit is provided by the ``ftn`` wrapper used on Cray XT and XE systems. In the usual case that a Linux OS is being used, since the CAM makefile will not recognize these compiler names, it will assume that the default compiler is being used, and thus will supply compiler arguments that are appropriate for ``pgf90``. The compilation will fail if ``pgf90`` is not the compiler being invoked by the wrapper script (invoking configure with the ``-test`` option is a good way to catch this problem). The way to specify which Fortran compiler is being invoked by a wrapper script is via the ``-fc_type`` argument to configure. This argument takes one of the values ``pgi``, ``lahey``, ``intel``, ``pathscale``, ``gnu``, or ``xlf``.
 
 CAM's ``configure`` script attempts to determine the compiler type when a compiler specific name is used. It does so by a regular expression match against the unique part of specific compiler names (e.g., any compiler name matching 'pgf' will be given the default type of pgi). If the default is wrong then the user will need to manually override the default via setting the ``-fc_type`` argument.
 
+---------------------------------------------
 2.1.4. Configuring CAM for parallel execution
+---------------------------------------------
 
 Before moving on to building CAM we address configuring the executable for parallel execution. But before talking about configuration specifics let's briefly discuss the parallel execution capabilities of CAM.
 
@@ -180,7 +188,9 @@ We see that the number of threads has been passed through to the CICE ``configur
 
 Finally, to configure CAM for hybrid mode, simply specify both the ``-ntasks`` and ``-nthreads`` arguments to configure.
 
+-------------------
 2.1.5. Building CAM
+-------------------
 
 Once ``configure`` is successful, build CAM by issuing the make command:
 
@@ -192,7 +202,9 @@ The argument ``-j2`` is given to allow a parallel build using 2 processes. The o
 
 It is useful to redirect the output from ``make`` to a file for later reference. This file contains the exact commands that were issued to compile each file and the final command which links everything into an executable file. Relevant information from this file should be included when posting a bug report concerning a build failure.
 
+----------------------------
 2.1.6. Building the Namelist
+----------------------------
 
 The first step in the run procedure is to generate the namelist files. The safest way to generate consistent namelist settings is via the ``build-namelist`` utility. Even in the case where only a slight modification to the namelist is desired, the best practice is to provide the modified value as an argument to ``build-namelist`` and allow it to actually generate the namelist files.
 
@@ -288,7 +300,9 @@ The next section of output is the result of using the ``-test`` argument to ``bu
 - If you have write permissions in the directory under ``$CSMDATA`` then add the missing file to the appropriate location there.
 - If you don't have write permissions under ``$CSMDATA`` then put the file in a place where you can (for example, your run directory) and rerun ``build-namelist`` with an explicit setting for the file using your specific filepath.
 
+===============================================================================
 Example 2.1. Use build-namelist to specify a dataset in a non-default location.
+===============================================================================
 
 Suppose that the ``-test`` option informed you that the ncdata file cami_0000-01-01_10x15_L30_c081013.nc was not found. You acquire the file from the data repository, but don't have permissions to write in the ``$CSMDATA`` tree. So you put the file in your run directory and issue a ``build-namelist`` command that looks like this:
 
@@ -299,13 +313,17 @@ Suppose that the ``-test`` option informed you that the ncdata file cami_0000-01
 
 Now the namelist in ``atm_in`` will contain an initial file (specified by namelist variable ``ncdata``) which will be found by the executing CAM model.
 
+-------------------------------
 2.1.7. Acquiring Input Datasets
+-------------------------------
 
 If you are doing a standard production run that is supported in the CESM scripts, then using those scripts will automatically invoke a utility to acquire needed input datasets. The information in this section is to aid developers using CAM standalone scripts.
 
 The input datasets required to run CAM are available from a Subversion repository located here: `https://svn-ccsm-inputdata.cgd.ucar.edu/trunk/inputdata/ <https://svn-ccsm-inputdata.cgd.ucar.edu/trunk/inputdata/>`_. The user name and password for the input data repository will be the same as for the code repository (which are provided to users when they register to acquire access to the CESM source code repository).
 
+====================================
 Example 2.2. Acquire missing dataset
+====================================
 
 If you have a list of files that you need to acquire before running CAM, then you can either just issue commands interactively, or if your list is rather long then you may want to put the commands into a shell script. For example, suppose after running ``build-namelist`` with the ``-test`` option you find that you need to acquire the file */fs/cgd/csm/inputdata/atm/cam/inic/fv/cami_0000-01-01_10x15_L26_c030918.nc*. And let's assume that */fs/cgd/csm/inputdata/* is the root directory of the inputdata tree, and that you have permissions to write there. If the subdirectory *atm/cam/inic/fv/* doesn't already exist, then create it. Finally, issue the following commands at an interactive C shell prompt:
 
@@ -330,7 +348,9 @@ Export complete.
 
 The messages about validating the server certificate will only occur for the first file that you export if you answer "p" to the question as in the example above.
 
+------------------
 2.1.8. Running CAM
+------------------
 
 Once the namelist files have successfully been produced, and the necessary input datasets are available, the model is ready to run. Usually CAM will be run with SPMD parallelization enabled, and this requires setting up MPI resources and possibly dealing with batch queues. These issues will be addressed briefly in `Section 2.2, “Sample Run Scripts” <https://github.com/erika72/cam/wiki/CAM-URL>`_. But for a simple test in serial mode executed from an interactive shell, we only need to issue the following command:
 
