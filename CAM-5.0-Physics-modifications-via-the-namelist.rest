@@ -1,4 +1,4 @@
-This chapter is comprised of sections that explore how to customize various aspects of CAM's run time configuration. General instructions for building namelists using the ``build-namelist`` utility were given in `Section 2.1.6, “Building the Namelist” <https://github.com/erika72/cam/wiki/CAM-URL>`_, and details of the ``build-namelist`` utility are in `Appendix B, The build-namelist utility <https://github.com/erika72/cam/wiki/CAM-URL>`_.
+This chapter is comprised of sections that explore how to customize various aspects of CAM's run time configuration. General instructions for building namelists using the ``build-namelist`` utility were given in `Section 2.1.6, “Building the Namelist” <CAM-2.1-Sample-Interactive-Session#216-building-the-namelist>`_, and details of the ``build-namelist`` utility are in `Appendix B, The build-namelist utility <CAM-6.2-The-build-namelist-utility>`_.
 
 ---------------------------
 5.1. Radiative Constituents
