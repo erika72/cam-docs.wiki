@@ -296,7 +296,7 @@ The first nine lines of output from ``build-namelist`` inform the user about the
 
 The next section of output is the result of using the ``-test`` argument to ``build-namelist``. As with ``configure`` we recommend using this argument whenever a model configuration is being run for the first time. It checks that each of the files that are present in the generated namelists can be found in the input data tree whose root is given by the ``CSMDATA`` environment variable. If a file is not found then the user will need to take steps to make that file accessible to the executing model before a successful run will be possible. The following is a list of possible actions:
 
-- Acquire the missing file. If this is a default file supplied by the CESM project then you will be able to download the file from the project's svn data repository (see `Section 2.1.7, “Acquiring Input Datasets” <https://github.com/erika72/cam/wiki/CAM-URL>`_).
+- Acquire the missing file. If this is a default file supplied by the CESM project then you will be able to download the file from the project's svn data repository (see `Section 2.1.7, “Acquiring Input Datasets” <CAM-2.1-Sample-Interactive-Session#217-acquiring-input-datasets>`_).
 - If you have write permissions in the directory under ``$CSMDATA`` then add the missing file to the appropriate location there.
 - If you don't have write permissions under ``$CSMDATA`` then put the file in a place where you can (for example, your run directory) and rerun ``build-namelist`` with an explicit setting for the file using your specific filepath.
 
@@ -352,7 +352,7 @@ The messages about validating the server certificate will only occur for the fir
 2.1.8. Running CAM
 ------------------
 
-Once the namelist files have successfully been produced, and the necessary input datasets are available, the model is ready to run. Usually CAM will be run with SPMD parallelization enabled, and this requires setting up MPI resources and possibly dealing with batch queues. These issues will be addressed briefly in `Section 2.2, “Sample Run Scripts” <https://github.com/erika72/cam/wiki/CAM-URL>`_. But for a simple test in serial mode executed from an interactive shell, we only need to issue the following command:
+Once the namelist files have successfully been produced, and the necessary input datasets are available, the model is ready to run. Usually CAM will be run with SPMD parallelization enabled, and this requires setting up MPI resources and possibly dealing with batch queues. These issues will be addressed briefly in `Section 2.2, “Sample Run Scripts” <CAM-2.2-Sample-Run-Scripts>`_. But for a simple test in serial mode executed from an interactive shell, we only need to issue the following command:
 
 ```
 % /work/user/cam_test/bld/cam >&! cam.log
