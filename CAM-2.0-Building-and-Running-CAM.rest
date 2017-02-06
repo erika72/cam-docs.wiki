@@ -1,4 +1,4 @@
-This chapter describes how to build and run CAM in its standalone configuration. We do not provide scripts that are setup to work out of the box on a particular set of platforms. If you would like this level of support then consider running CAM from the CESM scripts (see `CESM-1.2 User's Guide <http://www.cesm.ucar.edu/models/cesm2.0/...>`_). We do however provide some examples of simple run scripts which should provide a useful starting point for writing your own scripts (see `Section 2.2, “Sample Run Scripts” <https://github.com/erika72/cam/wiki/CAM-URL>`_).
+This chapter describes how to build and run CAM in its standalone configuration. We do not provide scripts that are setup to work out of the box on a particular set of platforms. If you would like this level of support then consider running CAM from the CESM scripts (see `CESM-1.2 User's Guide <http://www.cesm.ucar.edu/models/cesm2.0/...>`_). We do however provide some examples of simple run scripts which should provide a useful starting point for writing your own scripts (see `Section 2.2, “Sample Run Scripts” <CAM-2.2-Sample-Run-Scripts>`_).
 
 In order to build and run CAM the following are required:
 
