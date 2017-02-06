@@ -1,5 +1,5 @@
 ----------------------------------------------------------------
-`Acknowledgments <https://github.com/erika72/cam/wiki/CAM-URL>`_
+`Acknowledgments <CAM-URL>`_
 ----------------------------------------------------------------
 ----------------------------------------------------------------------
 `1.0 CAM Introduction <https://github.com/erika72/cam-docs/wiki/CAM-1.0-Introduction>`_
